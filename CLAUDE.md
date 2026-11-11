@@ -2,9 +2,10 @@
 
 How a session boots. Read these first, in this order:
 
-1. `MISSION.md` — what we are optimising and how we know we succeeded
-2. this file — how we work, and the rules that are not negotiable
-3. `results/` — the numbers themselves, with provenance
+1. `MISSION.md` — what Denis is trying to understand, and how we know it has landed
+2. `docs/curriculum-tree.md` — the parts of the course, where we are, what to open next
+3. this file — how we work, and the rules about the data
+4. `results/` — the answer key: the measured numbers a lesson's guesses are checked against
 
 `Lnn` labels in the code and below name claims inherited from the retired attempts. The queue
 that held them is gone; each label marks where its claim was checked and landed.
@@ -17,22 +18,44 @@ opening a second document, the rule is in the wrong place. If a rule turns out t
 change it *here* — deliberately, in conversation — never work around it, and never leave the
 written rule and the working practice disagreeing.
 
-The repo holds one other Markdown file, and it is not read for rules. It is named here once,
-so a new session knows not to reach for it, and is cited from nowhere:
+The repo holds a few other Markdown files, and none of them is read for rules. They are named
+here once, so a new session knows what each is for and does not reach for one to find a rule:
 
 - **`DECISIONS.md` is the archive.** Append-only history of what changed and why: choices made,
   choices rejected, and the work that followed from them. It is a log, and the name is older
   than the habit. Open it when you want the reasoning *behind* a rule — never to find out what the
   rule is. Never edit it; a reversal is a new dated entry.
+- **`docs/` holds the course's working files.** `curriculum-tree.md` is the map: the parts,
+  what is agreed, what is open. Read it for where we are, never for a rule. `harvest.md`
+  and `old-mission.md` are records of the project as it was, and are not edited.
 
 ## The user
 
 Denis. Fluent in Python — do not explain the language. He wants the *signal-processing
-reasoning* made explicit, and intuition over formalism. **Scope discipline is a feature request,
-not pedantry** — a measurement that pins down no term in the model is not a harmless extra, it
-is the thing that stops the model ever being finished.
+reasoning* made explicit, and intuition over formalism.
+
+**He is the student, and the course is for him.** Go slow, basics first, one level at a
+time, and go deeper only when he says he is ready. He predicts before he looks, and he
+writes the closing notes of each lesson himself.
+
+**Do not run ahead of him.** The last version of this project passed its test after he had
+stopped following. If he has stopped following, stop and go back. A lesson finished without
+him is the failure, not the progress.
+
+**Scope discipline is still a feature request.** A lesson, a notebook or a line of code that
+teaches nothing he asked to understand is not a harmless extra.
 
 ## Rules that are not negotiable
+
+**This project measures nothing new for now** — the *Build* rule in `MISSION.md`; cite it,
+do not restate it. The rules below were written for measuring. They are **frozen, not
+repealed**: they say how every number in `results/` was made, so a lesson that reads those
+numbers leans on them, and they apply in full the day a lesson cannot work without a new
+measurement. Until then, nothing here is a to-do. Each rule is revisited — kept, reworded
+or dropped, by Denis — when the lesson that covers it is done.
+
+What form a lesson takes, and where Denis's notes live, is not settled here. It is decided
+when the first part of the course is opened.
 
 - **Noise statistics happen on the CFA mosaic, split into RGGB sub-planes. Never debayer first.**
   Interpolated pixels have correlated noise and silently invalidate every variance estimate.
@@ -220,6 +243,7 @@ protocols/    numbered capture protocols, `light-source.md`, and the panel itsel
               (grey-patch.html + patch-server.py); these are *run*, not just read
 pjsr/         headless PixInsight scripts
 results/      committed CSV (sweeps) and JSON (constants with provenance)
+docs/         the course: the curriculum tree, the harvest of the old project, the old mission
 reference/    gitignored; third-party texts. A source of hypotheses to check, never of constants
 vendor/       third-party binaries and vendor documents; licence or source beside each.
               asi585specs/ holds ZWO's published curves and the tables read off them
