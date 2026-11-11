@@ -30,8 +30,8 @@ predict results before I look, pass a short test, and have written the notes mys
 Stopped at the root gate on 2026-11-11, root agreed. Suggested next branch: **Noise basics**,
 because every other part leans on it and Denis says it has not landed yet. Nothing is
 mid-discussion. `MISSION.md` now states the new goal; the old one is `docs/old-mission.md`.
-`CLAUDE.md` is patched to match (decision 8). Nothing is committed: `docs/` is untracked,
-and the `MISSION.md` and `CLAUDE.md` changes are in the working tree, waiting for Denis.
+`CLAUDE.md` is patched to match (decision 8). All of it is committed on `master` as
+`90fc142`, not pushed.
 
 ## Tree
 - [agreed] Root: Denis can follow a photon from the sky to the finished picture on his rig, and
@@ -91,8 +91,6 @@ and the `MISSION.md` and `CLAUDE.md` changes are in the working tree, waiting fo
 - How much star-size evidence the existing frames hold. Blocks the scope half of part 2.
 - The physics rules in `CLAUDE.md` are untouched. Each is revisited (kept, reworded or
   dropped, by Denis) when the lesson that covers it is done. Blocks nothing.
-- Proposed for the cross-project about-me file on 2026-11-11, not yet answered by Denis: "A
-  project is not done for me until the understanding is in my own head." Blocks nothing.
 
 ## Handoff log
 | Node | Depth at handoff | Confidence at handoff | Decisions made | Later changed by user |
