@@ -244,6 +244,8 @@ protocols/    numbered capture protocols, `light-source.md`, and the panel itsel
 pjsr/         headless PixInsight scripts
 results/      committed CSV (sweeps) and JSON (constants with provenance)
 docs/         the course: the curriculum tree, the harvest of the old project, the old mission
+processing/   the PixInsight recipe from session 08 and its star-measuring script; a reference
+              for the last part of the course, followed so far without being understood
 reference/    gitignored; third-party texts. A source of hypotheses to check, never of constants
 vendor/       third-party binaries and vendor documents; licence or source beside each.
               asi585specs/ holds ZWO's published curves and the tables read off them
