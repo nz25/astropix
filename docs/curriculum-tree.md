@@ -30,9 +30,13 @@ notebook lessons on what noise is, why averaging helps, and how to measure it.
 Stopped at the gate of part 1, **Noise basics**, on 2026-11-12. Agreed at low capacity: three
 lessons, and a lesson is a small notebook, on trial for lesson 1 (decisions 9 and 10).
 **Lesson 1.1, "What noise is", is done** the same day: guesses made first, notes written and
-checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. Suggested next:
-**lesson 1.2, "Why averaging helps"**, in the same form, on bias frames again (decision 15),
-naming its frames in the text (see the `learned` line under 1.1). Lesson 1.3 is still open and unplanned. The rule that
+checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. **Lesson 1.2,
+"Why averaging helps", is written and waits for Denis** (see its `so far` line): he does it,
+writes his notes, Claude checks them. It is on bias frames again (decision 15) and names its
+frames in the text. The 1.2 notebook is committed on `master`, not pushed.
+After 1.2: open lesson 1.3, which is still unplanned and holds a parked question from Denis.
+Denis stopped here for the day. Decisions 9 to 15 were all agreed at low capacity: when he
+next works at normal or high, offer to go through them once. The rule that
 a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
 live in `lessons/` (decision 12). All of 2026-11-12 is committed on `master`, on Denis's
 instruction, and not pushed.
@@ -75,6 +79,12 @@ instruction, and not pushed.
       - done when: Denis guessed before the cell ran, and his three to five closing lines are
         checked by Claude.
       - depends on: 1.1
+      - so far (2026-11-12): the notebook is written, `lessons/lesson_1_2_why_averaging_helps.ipynb`,
+        and its code cells ran clean once, headless. Three guesses (average of 4, average of
+        16, the sum of 4) and an empty notes cell. Denis has not done it yet.
+      - frames: 400 of the 450 bias frames `drift_g100_o015_0000`-`0449` in session 01 (gain
+        100, offset 15, -10 C, about 15 minutes back to back), read from `Z:`. Same setting as
+        lesson 1.1, so the same pixel carries over. Reading 400 frames takes about a minute.
     - [open | medium | ~1 level] 1.3 How to measure it: spread over time against spread across
       the frame; why two frames are subtracted. Unknown: how far later parts need this to go.
       - depends on: 1.1, 1.2
