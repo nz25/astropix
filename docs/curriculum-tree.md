@@ -21,17 +21,21 @@
 
 ## Retelling
 astropix built a model that picks my capture settings. It passed its test, but I never
-understood it. So the project becomes a course for one student: me. It follows a photon from
-the sky through the scope and camera, into one exposure, a night of them, and the finished
-picture. Nothing new gets built; the old measurements are the lab. A part is done when I can
-predict results before I look, pass a short test, and have written the notes myself.
+understood it. So the project is now a course for one student, me, following a photon from
+the sky to the finished picture. Nothing new gets built: in each lesson I guess first, then
+look at my own frames, and I write the closing notes myself. It starts with noise: three small
+notebook lessons on what noise is, why averaging helps, and how to measure it.
 
 ## Next
-Stopped at the root gate on 2026-11-11, root agreed. Suggested next branch: **Noise basics**,
-because every other part leans on it and Denis says it has not landed yet. Nothing is
-mid-discussion. `MISSION.md` now states the new goal; the old one is `docs/old-mission.md`.
-`CLAUDE.md` is patched to match (decision 8). All of it is committed on `master` as
-`90fc142`, not pushed.
+Stopped at the gate of part 1, **Noise basics**, on 2026-11-12. Agreed at low capacity: three
+lessons, and a lesson is a small notebook, on trial for lesson 1 (decisions 9 and 10).
+**Lesson 1.1, "What noise is", is done** the same day: guesses made first, notes written and
+checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. Suggested next:
+**lesson 1.2, "Why averaging helps"**, in the same form, on bias frames again (decision 15),
+naming its frames in the text (see the `learned` line under 1.1). Lesson 1.3 is still open and unplanned. The rule that
+a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
+live in `lessons/` (decision 12). All of 2026-11-12 is committed on `master`, on Denis's
+instruction, and not pushed.
 
 ## Tree
 - [agreed] Root: Denis can follow a photon from the sky to the finished picture on his rig, and
@@ -39,11 +43,52 @@ mid-discussion. `MISSION.md` now states the new goal; the old one is `docs/old-m
   - not in scope: mount, guiding and focus (they appear only as "things that blur a star");
     new gear; a better answer than gain 50.
   - order: the parts follow the photon.
-  - [open | high | ~2 levels | adapt] 1. Noise basics: what noise is, why averaging helps, how
-    to measure it.
+  - [agreed | high | ~1 level | adapt] 1. Noise basics: what noise is, why averaging helps, how
+    to measure it. Three small lessons.
     - from: `notebooks/00_statistics.ipynb`
+    - not in this part: where the noise comes from (light, the camera) -- that is parts 2 and 3.
+      The rest of notebook `00` (robust averages, the number grid, tails, line fits) comes back
+      only when a later lesson needs it.
+    - done when: Denis passes a short test on the three lessons, written by Claude, without notes.
     - learned: starting from basics and descending only when Denis confirms he is ready was the
       promising path. It has not landed yet, so keep this part small. (harvest: Record and rules)
+    - [done | high | leaf] 1.1 What noise is: the same pixel shot many times gives many
+      answers; the middle and the spread.
+      - done when: Denis guessed before the cell ran, and his three to five closing lines are
+        checked by Claude. Then he judges the notebook form (decision 10).
+      - depends on: none
+      - done 2026-11-12: `lessons/lesson_1_1_what_noise_is.ipynb`. Denis wrote all three guesses
+        before running, and his closing notes; Claude checked them and they hold. His verdict:
+        "overall great lesson". The text was amended the same day, after his question about
+        read noise: Step 1 names bias frames, and the closing text says read noise is in every
+        frame. He then rewrote the last line of his notes, and Claude checked it again.
+      - learned: Denis read "the sensor sat in the dark" as dark frames. The words "bias frames"
+        stood only in a code comment, so the middle turning out to be the pedestal surprised
+        him, and his hot-pixel guess was aimed at darks. A lesson says in its text, not in a
+        comment, what kind of frames it uses and what that means. (Denis: "let's try to be
+        more explicit going forward".)
+      - frames: the 20 bias frames notebook `00` uses (`coarse_g100_o015_000`-`019`, gain 100,
+        offset 15, -10 C), read straight from `Z:\pix\_astro\astropix\data\session01\frames`.
+        The NAS must be awake; on 2026-11-12 it was off at first.
+    - [agreed | high | leaf] 1.2 Why averaging helps: spreads add as squares, so four frames
+      halve the noise and do not quarter it.
+      - done when: Denis guessed before the cell ran, and his three to five closing lines are
+        checked by Claude.
+      - depends on: 1.1
+    - [open | medium | ~1 level] 1.3 How to measure it: spread over time against spread across
+      the frame; why two frames are subtracted. Unknown: how far later parts need this to go.
+      - depends on: 1.1, 1.2
+      - [parked] Denis's question after lesson 1.1: "can you define read noise as the standard
+        deviation of a bias frame?" The half that belongs here: the spread across the pixels
+        of one frame is not the spread of one pixel over many frames. The first mixes in the
+        fixed differences between pixels. On this sensor the two nearly agree at gain 100,
+        offset 15 (1.427 across the frame, 1.425 over time, from `results/bias_sweep.csv`),
+        which is a fact about the sensor and not the definition. The other half -- read
+        noise is in every frame, a bias frame is only where it stands alone -- was added to
+        the text of lesson 1.1 on 2026-11-12.
+      - learned: the 20 frames of lesson 1.1 carry the black level that jumps between two
+        states (whole-frame means near 68.26 and 68.78 counts). One pixel hides it. It will
+        show the moment spread over time is set against spread across the frame.
   - [open | medium | ~3 levels | new + adapt] 2. The rig: scope and camera. Unknown: how much
     star-size evidence is already in the frames.
     - scope half (new): aperture, focal length, image scale, seeing and sampling, how big a
@@ -84,10 +129,18 @@ mid-discussion. `MISSION.md` now states the new goal; the old one is `docs/old-m
 | 6 | Root | `MISSION.md` is replaced by a short new mission (goal, the three-part done rule, pace, what we do not do). The old one is kept whole as `docs/old-mission.md`. The parts are listed only in this tree. | Leaving the old mission in place; a full rewrite of `CLAUDE.md` at the same time. | Every session reads the mission first, and the old one would start Claude driving again. Rewriting the rulebook now would be Claude driving on a document Denis cannot yet judge. | Denis, on Claude's proposal | normal |
 | 7 | Root | Ideas are the spine of the course. Denis's own frames are the lab. `results/` is the answer key a guess is checked against. | `results/` as the cornerstone (Claude's loose first wording, "the measurements are the lab"). | A course built around 42 result files becomes a tour of the old machinery, which is what Denis got lost in. Looking at his own frames teaches more than a table. | Denis, on Claude's proposal | normal |
 | 8 | Root | `CLAUDE.md` gets four small patches: the boot order reads this tree; the section about Denis says go slow and do not run ahead; the measuring rules are marked frozen, not repealed; `docs/` is named in the document list and the layout. Every physics rule stays word for word. | A full rewrite of the rulebook. | A fresh session must not read the old habits. Each physics rule is revisited by Denis when the lesson that covers it is done. | Denis, on Claude's proposal | normal |
+| 9 | 1. Noise basics | Three small lessons: what noise is, why averaging helps, how to measure it. | Adapting all twelve sections of notebook `00`; covering where the noise comes from here. | The part must stay small because it has not landed yet. The sources of noise belong to the camera and the exposure, later on the photon's path. | Denis, on Claude's proposal | low |
+| 10 | 1. Noise basics | A lesson is a small notebook: Denis guesses first, then a cell shows the answer from his own frames, and his closing lines go in the last cell. It uses only code that already exists. On trial for lesson 1.1; then Denis judges. | Plain written notes with no code. | "Guess, then look" needs something to look at. Notes alone would be Claude telling the answer. | Denis, on Claude's proposal | low |
+| 11 | Root | The rule "every notebook has a purpose, agreed before it is created" is deleted from `CLAUDE.md`. The old numbered notebooks keep their opening lines. | Keeping it; swapping it for one line, "a notebook exists only for a leaf agreed in the course tree" (Claude's pick). | It belonged to the previous iteration, where it guarded against artifacts made without a known purpose. The new mission and the top-down tree make it unneeded. | Denis | low |
+| 12 | Root | Lesson notebooks live in their own folder, `lessons/`, at the top of the repo. `CLAUDE.md`'s layout list names it. | Keeping them in `notebooks/`, beside the old numbered ones (where Claude first put lesson 1.1). | Denis's call; he gave no reason. Claude's reading, not his words: it keeps the course apart from the 37 notebooks of the old project. | Denis | low |
+| 13 | Root | The test that committed notebooks carry no outputs (`tests/test_record.py`) also looks in `lessons/`. | Leaving `lessons/` unchecked. | The stripped-outputs rule is still live, and the test only looked in `notebooks/`. Denis's guesses and notes are markdown, so stripping loses none of them. | Denis, on Claude's proposal | low |
+| 14 | 1. Noise basics | The notebook form of a lesson stays, after the trial of decision 10. `CLAUDE.md` now states it, in place of the line that said the form was not settled. | Changing the form after lesson 1.1. | Denis did lesson 1.1 in it and called it "overall great lesson": he saw that noise is the spread "this clearly" for the first time. | Denis | low |
+| 15 | Root | A lesson starts on the simplest frames that show its idea alone, and bias frames come first. Complications (light, exposure time, the sky) are added one at a time in later lessons. | Starting an idea on lights or darks, where several things vary at once. | Denis, after lesson 1.1: "great idea btw just to start with bias to eliminate further complexities - let's continue with this approach going forward." | Denis | low |
 
 ## Open questions
-- What form a lesson takes (a notebook in the style of `00`, or plain notes), and where Denis's
-  own notes live. Blocks part 1.
+- `data/` on `C:` was empty on 2026-11-12, though `CLAUDE.md` says sessions 06 and 08 live
+  there. Denis to say whether that is on purpose. Blocks nothing in part 1; it will matter for
+  parts 3 to 5.
 - How much star-size evidence the existing frames hold. Blocks the scope half of part 2.
 - The physics rules in `CLAUDE.md` are untouched. Each is revisited (kept, reworded or
   dropped, by Denis) when the lesson that covers it is done. Blocks nothing.

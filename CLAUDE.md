@@ -54,8 +54,9 @@ numbers leans on them, and they apply in full the day a lesson cannot work witho
 measurement. Until then, nothing here is a to-do. Each rule is revisited — kept, reworded
 or dropped, by Denis — when the lesson that covers it is done.
 
-What form a lesson takes, and where Denis's notes live, is not settled here. It is decided
-when the first part of the course is opened.
+**A lesson is a small notebook in `lessons/`.** Before each cell that shows an answer, Denis
+writes his guess into the notebook; the cell then shows the answer from his own frames. His
+closing notes go in the notebook's last cell. A lesson uses only code that already exists.
 
 - **Noise statistics happen on the CFA mosaic, split into RGGB sub-planes. Never debayer first.**
   Interpolated pixels have correlated noise and silently invalidate every variance estimate.
@@ -161,12 +162,6 @@ work that outruns its record is work that has to be done again.
   where they can be read and changed without touching the library. What must never move into a
   notebook is physics: a measurement, a threshold, a correction. If a notebook cell starts
   deciding what a number *means*, the meaning is in the wrong place.
-- **Every notebook has a purpose, agreed before it is created.** A numbered notebook opens by
-  saying what it is for and what it is not for, and that purpose is agreed in conversation
-  first. A notebook nobody asked for is scope growth with a table of contents. The purpose is
-  also the context that stops later readers misreading the data, so it lives in that
-  notebook's own opening cell and is copied nowhere else — two copies of a purpose become
-  two purposes the moment one of them is edited.
 - **Nothing appears in `results/` except through a notebook.** Every file there is written by a
   cell in a numbered notebook, so the route from frames to a published number is readable end to
   end. Asserted by `tests/test_record.py`, which reads the notebook JSON and needs neither Z: nor
@@ -236,6 +231,7 @@ refuses the ones without provenance, and does arithmetic.
 astropix/     one frame at a time -- fits (bytes) | spatial (where) | stats (how much)
 tests/        one test_<module>.py per library module
 notebooks/    numbered, narrative, markdown + code
+lessons/      the course's lesson notebooks; Denis's guesses and closing notes live in them
 data/         gitignored; frames captured *for* this project (bench and tests).
               Only session06 and session08 are on C:; the retired bench sessions are on Z:
               -- see Environment

@@ -135,6 +135,10 @@ def test_canonical_docs_cite_nothing_out():
 # This checks what HEAD holds, not the working tree.  A working copy full of
 # outputs is the normal state right after a run and must not turn the suite
 # red; what must never happen is that state reaching a commit.
+#
+# The course's notebooks in `lessons/` are held to the same rule.  What Denis
+# types there -- his guesses, his closing notes -- is markdown source, so
+# stripping loses none of it.
 
 
 def _git(*args):
@@ -151,7 +155,7 @@ def _git(*args):
 def test_committed_notebooks_have_no_outputs():
     """Source only, in what git stores.  An execution_count is enough to fail
     on: it is the half that survives when someone clears outputs by hand."""
-    listing = _git("ls-files", "-z", "--", "notebooks/*.ipynb")
+    listing = _git("ls-files", "-z", "--", "notebooks/*.ipynb", "lessons/*.ipynb")
     if listing is None:
         return
     dirty = {}
