@@ -31,10 +31,10 @@ Stopped at the gate of part 1, **Noise basics**, on 2026-11-12. Agreed at low ca
 lessons, and a lesson is a small notebook, on trial for lesson 1 (decisions 9 and 10).
 **Lesson 1.1, "What noise is", is done** the same day: guesses made first, notes written and
 checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. **Lesson 1.2,
-"Why averaging helps", is written and waits for Denis** (see its `so far` line): he does it,
-writes his notes, Claude checks them. It is on bias frames again (decision 15) and names its
-frames in the text. The 1.2 notebook is committed on `master`, not pushed.
-After 1.2: open lesson 1.3, which is still unplanned and holds a parked question from Denis.
+"Why averaging helps", is done** on 2026-11-14. His first notes showed the square root had
+not landed, so steps 4 and 5 were added to show why the squares add; his guesses on them gave
+the reason. Next: open lesson 1.3, which is still unplanned and holds a parked question from
+Denis.
 Denis stopped here for the day. Decisions 9 to 15 were all agreed at low capacity: when he
 next works at normal or high, offer to go through them once. The rule that
 a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
@@ -74,14 +74,39 @@ instruction, and not pushed.
       - frames: the 20 bias frames notebook `00` uses (`coarse_g100_o015_000`-`019`, gain 100,
         offset 15, -10 C), read straight from `Z:\pix\_astro\astropix\data\session01\frames`.
         The NAS must be awake; on 2026-11-12 it was off at first.
-    - [agreed | high | leaf] 1.2 Why averaging helps: spreads add as squares, so four frames
+    - [done | high | leaf] 1.2 Why averaging helps: spreads add as squares, so four frames
       halve the noise and do not quarter it.
       - done when: Denis guessed before the cell ran, and his three to five closing lines are
         checked by Claude.
       - depends on: 1.1
       - so far (2026-11-12): the notebook is written, `lessons/lesson_1_2_why_averaging_helps.ipynb`,
         and its code cells ran clean once, headless. Three guesses (average of 4, average of
-        16, the sum of 4) and an empty notes cell. Denis has not done it yet.
+        16, the sum of 4) and an empty notes cell.
+      - so far (2026-11-14): Denis did it. Guesses, made first: half, quarter, less. All three
+        right. His notes: averaging cuts the spread and costs frames; one frame's spread does not
+        depend on how many frames there are; "the whole notion of noise of a noise" surprised him.
+        **The gap:** he writes that he does not understand why it is exactly a square root. The
+        lesson states that squares add and never shows why, so the gap is the lesson's, not his.
+        His own guess at the reason (squaring turns plus and minus pushes the same way) is about
+        how a spread is measured, not why the sum scatters less. Not done until that lands.
+      - so far (2026-11-14, later): two steps added, on Denis's yes. Step 4 pairs the frames and
+        splits (pa + pb)² into two squares and 2·pa·pb; he guesses what the last part averages
+        to, and it comes out near zero (-0.45 against about 4, from 93 same-way and 107
+        opposite-way pairs). Step 5 adds a frame to itself, so nothing cancels: spread 2.99,
+        against 2.04 for the square-root rule. Both ran clean once, headless. Denis has not done
+        them yet; then he adds a line to his notes on why a square root, and Claude checks it.
+      - so far (2026-11-14, last): Denis did steps 4 and 5. Both guesses right, with the right
+        reasons: step 4, "close to 0 because pa and pb go in both directions"; step 5, "plain
+        adding", because the two copies "carry the same information". His notes line on the
+        square root reads "because math works out i guess", which does not say what his guesses
+        said. Claude's check: the idea landed in the guesses and not yet in the notes.
+      - done 2026-11-14: Denis's call, with the notes line left as it is. Claude offered a
+        rewrite of that one line and Denis chose "Call it done": the reason is in his own words
+        in the step 4 and step 5 guesses. Carry it to the end-of-part test: "why a square root"
+        is the question to ask there, without notes.
+      - learned: a lesson that states a rule ("the squares add") without showing it does not
+        land, even when every guess comes out right. Steps 4 and 5 showed it on his frames, and
+        his guesses then gave the reason unprompted.
       - frames: 400 of the 450 bias frames `drift_g100_o015_0000`-`0449` in session 01 (gain
         100, offset 15, -10 C, about 15 minutes back to back), read from `Z:`. Same setting as
         lesson 1.1, so the same pixel carries over. Reading 400 frames takes about a minute.
