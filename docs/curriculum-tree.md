@@ -33,8 +33,9 @@ lessons, and a lesson is a small notebook, on trial for lesson 1 (decisions 9 an
 checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. **Lesson 1.2,
 "Why averaging helps", is done** on 2026-11-14. His first notes showed the square root had
 not landed, so steps 4 and 5 were added to show why the squares add; his guesses on them gave
-the reason. Next: open lesson 1.3, which is still unplanned and holds a parked question from
-Denis.
+the reason. On 2026-11-15 Denis took an early check on lessons 1.1 and 1.2, without notes:
+7 of 7 right in idea, `lessons/test_1_1_and_1_2.md`. Next: open lesson 1.3, which is still
+unplanned and holds a parked question from Denis.
 Denis stopped here for the day. Decisions 9 to 15 were all agreed at low capacity: when he
 next works at normal or high, offer to go through them once. The rule that
 a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
@@ -54,6 +55,12 @@ instruction, and not pushed.
       The rest of notebook `00` (robust averages, the number grid, tails, line fits) comes back
       only when a later lesson needs it.
     - done when: Denis passes a short test on the three lessons, written by Claude, without notes.
+    - early check, 2026-11-15: a seven-question test on lessons 1.1 and 1.2, asked in chat one
+      at a time, without notes. `lessons/test_1_1_and_1_2.md` holds his answers and the marks.
+      7 of 7 right in idea; six complete. Question 6, "why a square root", had the core (pushes
+      cancel, squares add) but missed why they cancel (independence; question 7 showed he has
+      it) and the step from added squares to the root. This does not count as the part's test.
+      Carry to the end-of-part test: ask that step again, from 4 x 1.44² to 1.44 / 2.
     - learned: starting from basics and descending only when Denis confirms he is ready was the
       promising path. It has not landed yet, so keep this part small. (harvest: Record and rules)
     - [done | high | leaf] 1.1 What noise is: the same pixel shot many times gives many
