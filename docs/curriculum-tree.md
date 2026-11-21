@@ -34,8 +34,9 @@ checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. *
 "Why averaging helps", is done** on 2026-11-14. His first notes showed the square root had
 not landed, so steps 4 and 5 were added to show why the squares add; his guesses on them gave
 the reason. On 2026-11-15 Denis took an early check on lessons 1.1 and 1.2, without notes:
-7 of 7 right in idea, `lessons/test_1_1_and_1_2.md`. **Lesson 1.3 is agreed** on 2026-11-21
-(decisions 16 and 17). Next: check its step 4 headless, then write the notebook.
+7 of 7 right in idea, `lessons/test_1_1_and_1_2.md`. **Lesson 1.3 was agreed** on 2026-11-21
+(decisions 16 and 17), its step 4 check came out at half the predicted contrast, and Denis
+chose two half-averages side by side (decision 18). Next: write the lesson 1.3 notebook.
 Denis stopped here for the day. Decisions 9 to 15 were all agreed at low capacity: when he
 next works at normal or high, offer to go through them once. The rule that
 a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
@@ -117,9 +118,8 @@ instruction, and not pushed.
       - frames: 400 of the 450 bias frames `drift_g100_o015_0000`-`0449` in session 01 (gain
         100, offset 15, -10 C, about 15 minutes back to back), read from `Z:`. Same setting as
         lesson 1.1, so the same pixel carries over. Reading 400 frames takes about a minute.
-    - [agreed | medium | leaf] 1.3 How to measure it: spread over time against spread
-      across the frame; why two frames are subtracted. Unknown: whether the fixed pattern
-      shows clearly in an average of 400 bias frames (Claude's arithmetic, not yet run).
+    - [agreed | high | leaf] 1.3 How to measure it: spread over time against spread
+      across the frame; why two frames are subtracted.
       - about: 1.1 measured noise the slow way, one pixel over many frames, and real work
         rarely has that. One frame's spread across its pixels is cheap but mixes in the fixed
         differences between pixels. Subtracting two frames cancels everything they share (the
@@ -130,13 +130,25 @@ instruction, and not pushed.
         two frames is, and where the root 2 comes from.
       - steps: two spreads (1.425 over time, 1.427 across the frame); what moves the whole
         frame (means jump between 68.26 and 68.78); subtract two neighbours; the fixed pattern
-        made visible by averaging 400 bias frames (decision 16).
+        made visible by two averages of 200 bias frames each, side by side, with the ratio
+        to leftover noise beside them as the number (decisions 16 and 18).
       - done when: Denis guessed before each answer cell ran, and his three to five closing
         lines are checked by Claude.
       - depends on: 1.1, 1.2
       - before Denis sees it: run step 4 headless once and check the averaged frame's spread
         across the pixels is clearly above its noise (expected about 0.22 against 0.07
         counts). If it is not, come back to decision 16 before the lesson goes to Denis.
+      - checked 2026-11-21, headless, scratch script, G1 plane of `drift_g100_o015_0000`-`0399`
+        (a 1024 x 1024 window, so the plane is 512 x 512): the averaged frame spreads 0.124
+        across the pixels against 0.070 for noise alone, 1.76 times, about half the contrast
+        predicted. The pattern left is 0.10 counts, not 0.22: the prediction used the
+        full-frame ratio 1.011, and this window is quieter (1.417 against 1.403 here). The
+        lesson's 64 x 64 square gives 1.67 times. The pattern is real: two averages of 200
+        independent frames each correlate at 0.51, which is what a 0.10 pattern under 0.10 of
+        leftover noise predicts, and a few pixels stand far out (99.9th percentile 1.34 counts
+        above the median, about 19 times the leftover noise). Rows and columns barely move
+        (0.008 and 0.033). Decision 16 went back to Denis with this, and he chose two
+        half-averages side by side (decision 18).
       - [parked] Denis's question after lesson 1.1: "can you define read noise as the standard
         deviation of a bias frame?" The half that belongs here: the spread across the pixels
         of one frame is not the spread of one pixel over many frames. The first mixes in the
@@ -197,6 +209,7 @@ instruction, and not pushed.
 | 15 | Root | A lesson starts on the simplest frames that show its idea alone, and bias frames come first. Complications (light, exposure time, the sky) are added one at a time in later lessons. | Starting an idea on lights or darks, where several things vary at once. | Denis, after lesson 1.1: "great idea btw just to start with bias to eliminate further complexities - let's continue with this approach going forward." | Denis | low |
 | 16 | 1.3 How to measure it | Step 4 shows the fixed pattern by averaging 400 bias frames: averaging cuts the noise 20 times (lesson 1.2), so what stays different across the averaged frame is the pattern. | Staying on one bias frame (the pattern stays an idea, a rule stated but not shown); adding one dark frame (Claude's first pick; brings in exposure time against decision 15). | Stays on bias, reuses lesson 1.2's frames and idea, and still shows something. To be checked headless before the lesson goes to Denis. | Denis, on Claude's proposal | normal |
 | 17 | 1.3 How to measure it | The lesson stops at "subtract two frames, divide by root 2". | Including clipping, binning and the plane fit of `stats.diff_sigma`. | They are refinements; they wait for part 4. | Denis, on Claude's proposal | normal |
+| 18 | 1.3 How to measure it | Revises 16: step 4 splits the 400 bias frames into two averages of 200 and shows them side by side. Denis guesses whether they will look alike; the same dots in both is what "fixed" means. The ratio to leftover noise (1.76 times) sits beside them as the number. | The ratio alone, as 16 planned (true but faint: half the contrast predicted); adding one dark frame (exposure time, against decision 15; unchecked). | The headless check found the pattern at 0.10 counts, not 0.22, but the two halves correlate at 0.51, so it shows in pictures better than in one number. Stays on bias and reuses lesson 1.2's frames. | Denis, on Claude's proposal | normal |
 
 ## Open questions
 - `data/` on `C:` was empty on 2026-11-12, though `CLAUDE.md` says sessions 06 and 08 live
