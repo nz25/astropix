@@ -118,9 +118,9 @@ closing notes go in the notebook's last cell. A lesson uses only code that alrea
   1. **`data/` — frames captured for this project.** Bench runs and deliberate on-sky tests, shot
      to a protocol in `protocols/` at -10 C. Gitignored. **Headers are trusted in full, type
      label included**, because the protocol is what set them. Every published constant comes from
-     here. **Most of it no longer sits on C:** — only `data/session06` and `data/session08`, the
-     on-sky sets, are local; the retired bench sessions are on `Z:`. The working-drive rule under *Environment* gives the
-     paths and the reason for the split.
+     here. **None of it sits on C:** — every session, bench and on-sky, is at
+     `Z:\pix\_astro\astropix\data\`. The working-drive rule under *Environment* gives the path and
+     the reason.
   2. **`Z:\pix\_astro\raw\_by_type\{light,dark,flat,bias}` — the historic archive.** Frames
      from a year of ordinary imaging, shot before this project or any of its conventions existed.
      It is a **test corpus** — real pixels to exercise code against, and the route into the
@@ -232,9 +232,8 @@ astropix/     one frame at a time -- fits (bytes) | spatial (where) | stats (how
 tests/        one test_<module>.py per library module
 notebooks/    numbered, narrative, markdown + code
 lessons/      the course's lesson notebooks; Denis's guesses and closing notes live in them
-data/         gitignored; frames captured *for* this project (bench and tests).
-              Only session06 and session08 are on C:; the retired bench sessions are on Z:
-              -- see Environment
+data/         gitignored and empty on C:; the frames captured *for* this project (bench and
+              tests) are all on Z: -- see Environment
 protocols/    numbered capture protocols, `light-source.md`, and the panel itself
               (grey-patch.html + patch-server.py); these are *run*, not just read
 pjsr/         headless PixInsight scripts
@@ -256,21 +255,23 @@ vendor/       third-party binaries and vendor documents; licence or source besid
 - ZWO SDK: vendored at `vendor/zwo-asi-sdk/ASICamera2.dll` (MIT), loaded with
   `zwoasi.init(...)` from `asi.py`.
 - **C: is the working drive and it is tight, so bulk frames live on `Z:`.** The repo, `results/`,
-  caches and anything small stay local. Frames do not, with one deliberate exception.
+  caches and anything small stay local. Frames do not, and there is no exception.
   - **`Z:` is a NAS over the wire** (`\\ds1513\red`), not a disk. Every read of it crosses the
-    network, which is the only reason the exception below exists.
-  - **The on-sky sets stay on C:: `data/session06` and `data/session08`.** PixInsight re-reads
-    their frames many times per run — contract 3 for session 06's 160, the cadence ladder for
-    session 08's 150 — and 5.5 GB together fits. Nothing else in `data/` is local. A third on-sky
-    session is a conversation about disk, not a default.
-  - **The retired bench sessions live at `Z:\pix\_astro\astropix\data\`** — sessions 01-05 and 07,
-    moved there on 2026-09-19 once their constants were published. Their notebooks still say
-    `data/sessionNN`, so **re-running one means pointing it at the remote path by hand.** Windows
-    refuses both a junction and a symlink to a mapped network drive without admin, so no link
-    papers over this; the alternative was editing thirteen finished notebooks to chase a path,
-    which writes a drive letter into the record of how a constant was measured. The affected
-    notebooks are `00`, `03`-`07`, `09`-`11`, `13`, `15`, `16` and `19`, all of them done.
-    `tests/test_record.py` never read the frames and is unaffected.
+    network, and it may be asleep: check that `Z:` answers before blaming the code.
+  - **Every session lives at `Z:\pix\_astro\astropix\data\`** — bench sessions 01-05 and 07,
+    moved there on 2026-09-19 once their constants were published, and the on-sky sessions 06 and
+    08, which joined them later. There is no `data/` on C:. Lessons name the `Z:` path directly.
+  - **The finished notebooks still say `data/sessionNN`, so re-running one means pointing it at
+    the remote path by hand.** Windows refuses both a junction and a symlink to a mapped network
+    drive without admin, so no link papers over this; the alternative was editing finished
+    notebooks to chase a path, which writes a drive letter into the record of how a constant was
+    measured. The affected notebooks are `00`, `03`-`07`, `09`-`11`, `13`, `15`-`17`, `19`, `25`,
+    `27`, `29` and `35`, all of them done. `tests/test_record.py` never read the frames and is
+    unaffected.
+  - **The on-sky sets used to stay on C: because PixInsight re-reads them** many times per run.
+    Re-running contract 3 or the cadence ladder from `Z:` now pays that in network reads. A run
+    that needs them local copies them to C: for the run and deletes them after; that is a
+    conversation about disk, not a default.
   - **PixInsight intermediates go to `Z:\pix\_astro\astropix\temp\contract3\`** — calibrated and
     registered copies, several GB per run, disposable, and a run cleans up after itself. They are
     the one thing that may be slow on purpose: written once, read by the engine, then deleted.

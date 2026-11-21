@@ -3371,3 +3371,27 @@ archive flats commanded -20 C read up to +4.5 C, rechecked against `frame_index.
 line, and "match calibration by achieved temperature", now sit in CLAUDE.md's rig section.
 
 `test_nothing_cites_findings` goes with the file. The repo is down to three Markdown files.
+
+---
+
+## 2026-11-21 - The on-sky sets leave C:, and the working-drive rule loses its exception
+
+### D119. Every session is on Z:; nothing in the project expects frames on C:
+A check of the environment found no `data/` folder on C: at all. Sessions 06 and 08, which
+CLAUDE.md said stayed local, are at `Z:\pix\_astro\astropix\data\` beside the bench sessions:
+160 files (2.5 GB) and 1083 files (39.0 GB). The rule described a disk that no longer exists.
+**Denis asked for the project to stop expecting data on C:.**
+
+**What it changes.**
+- CLAUDE.md's working-drive rule has no exception: every session is on `Z:`. The two-sources
+  rule and the layout block say the same.
+- Notebooks `17`, `25`, `27`, `29` and `35` join the list of finished notebooks that still say
+  `data/sessionNN` and are pointed at `Z:` by hand on a re-run, for the reason the bench sessions'
+  notebooks were left alone (2026-09-19): a drive letter does not belong in the record of how a
+  constant was measured. No notebook is edited.
+- `protocols/08-dither-cadence.md` copies the night to `Z:` again.
+- Lessons already read their frames from `Z:` and need nothing.
+
+**What it costs.** Re-running contract 3 or the cadence ladder now reads its frames over the
+network, many times per run. That was the whole reason for the exception. A run that needs the
+speed copies its frames to C: for the run and deletes them after.

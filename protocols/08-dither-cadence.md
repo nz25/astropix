@@ -42,9 +42,9 @@ repair session (07) existed only because of it.
 **After**
 
 - [ ] **20 bias frames** again, same settings as before.
-- [ ] Copy the night to `data/session08` on C:, with the ASIAIR autorun log and the PHD2 guide
-      log beside the frames. It is the second on-sky exception to the working-drive rule in
-      `CLAUDE.md` (D114); this line first said Z:.
+- [ ] Copy the night to `Z:\pix\_astro\astropix\data\session08`, with the ASIAIR autorun log and
+      the PHD2 guide log beside the frames. This line first said Z:, then C: as an on-sky
+      exception (D114); D119 ended the exception and it says Z: again.
 
 ---
 
