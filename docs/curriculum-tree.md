@@ -34,8 +34,8 @@ checked. Denis keeps the notebook form (decision 14), and `CLAUDE.md` says so. *
 "Why averaging helps", is done** on 2026-11-14. His first notes showed the square root had
 not landed, so steps 4 and 5 were added to show why the squares add; his guesses on them gave
 the reason. On 2026-11-15 Denis took an early check on lessons 1.1 and 1.2, without notes:
-7 of 7 right in idea, `lessons/test_1_1_and_1_2.md`. Next: open lesson 1.3, which is still
-unplanned and holds a parked question from Denis.
+7 of 7 right in idea, `lessons/test_1_1_and_1_2.md`. **Lesson 1.3 is agreed** on 2026-11-21
+(decisions 16 and 17). Next: check its step 4 headless, then write the notebook.
 Denis stopped here for the day. Decisions 9 to 15 were all agreed at low capacity: when he
 next works at normal or high, offer to go through them once. The rule that
 a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). Lesson notebooks
@@ -117,15 +117,26 @@ instruction, and not pushed.
       - frames: 400 of the 450 bias frames `drift_g100_o015_0000`-`0449` in session 01 (gain
         100, offset 15, -10 C, about 15 minutes back to back), read from `Z:`. Same setting as
         lesson 1.1, so the same pixel carries over. Reading 400 frames takes about a minute.
-    - [discussing | medium | ~1 level] 1.3 How to measure it: spread over time against spread
-      across the frame; why two frames are subtracted. Unknown: on bias frames the two spreads
-      nearly agree, so the fixed pattern may not show at all.
+    - [agreed | medium | leaf] 1.3 How to measure it: spread over time against spread
+      across the frame; why two frames are subtracted. Unknown: whether the fixed pattern
+      shows clearly in an average of 400 bias frames (Claude's arithmetic, not yet run).
+      - about: 1.1 measured noise the slow way, one pixel over many frames, and real work
+        rarely has that. One frame's spread across its pixels is cheap but mixes in the fixed
+        differences between pixels. Subtracting two frames cancels everything they share (the
+        fixed pattern, the black-level jump) and leaves the noise of two frames, so divide by
+        root 2, straight from 1.2. It is how every noise number in `results/` was made, and
+        how part 3 will measure noise on lights.
+      - after it Denis can say: why one frame's spread is not its noise, why the difference of
+        two frames is, and where the root 2 comes from.
+      - steps: two spreads (1.425 over time, 1.427 across the frame); what moves the whole
+        frame (means jump between 68.26 and 68.78); subtract two neighbours; the fixed pattern
+        made visible by averaging 400 bias frames (decision 16).
+      - done when: Denis guessed before each answer cell ran, and his three to five closing
+        lines are checked by Claude.
       - depends on: 1.1, 1.2
-      - so far (2026-11-15): framed by Claude, not yet agreed. Four steps: two spreads; what
-        moves the whole frame; subtract two neighbours; the fixed pattern made visible. Open:
-        whether step 4 adds one dark frame (Claude's pick) or stays on bias; and that the
-        lesson stops at "subtract, divide by root 2", leaving clipping, binning and the plane
-        fit of `stats.diff_sigma` to part 4.
+      - before Denis sees it: run step 4 headless once and check the averaged frame's spread
+        across the pixels is clearly above its noise (expected about 0.22 against 0.07
+        counts). If it is not, come back to decision 16 before the lesson goes to Denis.
       - [parked] Denis's question after lesson 1.1: "can you define read noise as the standard
         deviation of a bias frame?" The half that belongs here: the spread across the pixels
         of one frame is not the spread of one pixel over many frames. The first mixes in the
@@ -184,6 +195,8 @@ instruction, and not pushed.
 | 13 | Root | The test that committed notebooks carry no outputs (`tests/test_record.py`) also looks in `lessons/`. | Leaving `lessons/` unchecked. | The stripped-outputs rule is still live, and the test only looked in `notebooks/`. Denis's guesses and notes are markdown, so stripping loses none of them. | Denis, on Claude's proposal | low |
 | 14 | 1. Noise basics | The notebook form of a lesson stays, after the trial of decision 10. `CLAUDE.md` now states it, in place of the line that said the form was not settled. | Changing the form after lesson 1.1. | Denis did lesson 1.1 in it and called it "overall great lesson": he saw that noise is the spread "this clearly" for the first time. | Denis | low |
 | 15 | Root | A lesson starts on the simplest frames that show its idea alone, and bias frames come first. Complications (light, exposure time, the sky) are added one at a time in later lessons. | Starting an idea on lights or darks, where several things vary at once. | Denis, after lesson 1.1: "great idea btw just to start with bias to eliminate further complexities - let's continue with this approach going forward." | Denis | low |
+| 16 | 1.3 How to measure it | Step 4 shows the fixed pattern by averaging 400 bias frames: averaging cuts the noise 20 times (lesson 1.2), so what stays different across the averaged frame is the pattern. | Staying on one bias frame (the pattern stays an idea, a rule stated but not shown); adding one dark frame (Claude's first pick; brings in exposure time against decision 15). | Stays on bias, reuses lesson 1.2's frames and idea, and still shows something. To be checked headless before the lesson goes to Denis. | Denis, on Claude's proposal | normal |
+| 17 | 1.3 How to measure it | The lesson stops at "subtract two frames, divide by root 2". | Including clipping, binning and the plane fit of `stats.diff_sigma`. | They are refinements; they wait for part 4. | Denis, on Claude's proposal | normal |
 
 ## Open questions
 - `data/` on `C:` was empty on 2026-11-12, though `CLAUDE.md` says sessions 06 and 08 live
