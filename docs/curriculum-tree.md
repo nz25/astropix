@@ -117,9 +117,15 @@ instruction, and not pushed.
       - frames: 400 of the 450 bias frames `drift_g100_o015_0000`-`0449` in session 01 (gain
         100, offset 15, -10 C, about 15 minutes back to back), read from `Z:`. Same setting as
         lesson 1.1, so the same pixel carries over. Reading 400 frames takes about a minute.
-    - [open | medium | ~1 level] 1.3 How to measure it: spread over time against spread across
-      the frame; why two frames are subtracted. Unknown: how far later parts need this to go.
+    - [discussing | medium | ~1 level] 1.3 How to measure it: spread over time against spread
+      across the frame; why two frames are subtracted. Unknown: on bias frames the two spreads
+      nearly agree, so the fixed pattern may not show at all.
       - depends on: 1.1, 1.2
+      - so far (2026-11-15): framed by Claude, not yet agreed. Four steps: two spreads; what
+        moves the whole frame; subtract two neighbours; the fixed pattern made visible. Open:
+        whether step 4 adds one dark frame (Claude's pick) or stays on bias; and that the
+        lesson stops at "subtract, divide by root 2", leaving clipping, binning and the plane
+        fit of `stats.diff_sigma` to part 4.
       - [parked] Denis's question after lesson 1.1: "can you define read noise as the standard
         deviation of a bias frame?" The half that belongs here: the spread across the pixels
         of one frame is not the spread of one pixel over many frames. The first mixes in the
