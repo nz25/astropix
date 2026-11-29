@@ -118,9 +118,9 @@ closing notes go in the notebook's last cell. A lesson uses only code that alrea
   1. **`data/` — frames captured for this project.** Bench runs and deliberate on-sky tests, shot
      to a protocol in `protocols/` at -10 C. Gitignored. **Headers are trusted in full, type
      label included**, because the protocol is what set them. Every published constant comes from
-     here. **None of it sits on C:** — every session, bench and on-sky, is at
-     `Z:\pix\_astro\astropix\data\`. The working-drive rule under *Environment* gives the path and
-     the reason.
+     here. A session lives in `data/` on C: while it is being worked on, and is archived to
+     `Z:\pix\_astro\astropix\data\` once it is finished. The working-drive rule under
+     *Environment* gives the paths and the reason.
   2. **`Z:\pix\_astro\raw\_by_type\{light,dark,flat,bias}` — the historic archive.** Frames
      from a year of ordinary imaging, shot before this project or any of its conventions existed.
      It is a **test corpus** — real pixels to exercise code against, and the route into the
@@ -232,8 +232,8 @@ astropix/     one frame at a time -- fits (bytes) | spatial (where) | stats (how
 tests/        one test_<module>.py per library module
 notebooks/    numbered, narrative, markdown + code
 lessons/      the course's lesson notebooks; Denis's guesses and closing notes live in them
-data/         gitignored and empty on C:; the frames captured *for* this project (bench and
-              tests) are all on Z: -- see Environment
+data/         gitignored; the sessions being worked on now. Finished sessions are archived to
+              Z: -- see Environment
 protocols/    numbered capture protocols, `light-source.md`, and the panel itself
               (grey-patch.html + patch-server.py); these are *run*, not just read
 pjsr/         headless PixInsight scripts
@@ -254,34 +254,37 @@ vendor/       third-party binaries and vendor documents; licence or source besid
 - PixInsight: `C:\Program Files\PixInsight\bin\PixInsight.exe`, driven headless via PJSR.
 - ZWO SDK: vendored at `vendor/zwo-asi-sdk/ASICamera2.dll` (MIT), loaded with
   `zwoasi.init(...)` from `asi.py`.
-- **C: is the working drive and it is tight, so bulk frames live on `Z:`.** The repo, `results/`,
-  caches and anything small stay local. Frames do not, and there is no exception.
+- **C: is the working drive, and since the new laptop (2026-11-28) it has room — about 700 GB
+  free.** So work happens locally: a session being captured, analysed or processed lives in
+  `data/` on C:, where every read is a disk read. **`Z:` is the archive.** A session moves there
+  once it is finished: its constants are published, or its processing is done.
   - **`Z:` is a NAS over the wire** (`\\ds1513\red`), not a disk. Every read of it crosses the
     network, and it may be asleep: check that `Z:` answers before blaming the code.
-  - **Every session lives at `Z:\pix\_astro\astropix\data\`** — bench sessions 01-05 and 07,
+  - **Archived sessions are at `Z:\pix\_astro\astropix\data\`** — bench sessions 01-05 and 07,
     moved there on 2026-09-19 once their constants were published, and the on-sky sessions 06 and
-    08, which joined them later. There is no `data/` on C:. Lessons name the `Z:` path directly.
-  - **The finished notebooks still say `data/sessionNN`, so re-running one means pointing it at
-    the remote path by hand.** Windows refuses both a junction and a symlink to a mapped network
-    drive without admin, so no link papers over this; the alternative was editing finished
-    notebooks to chase a path, which writes a drive letter into the record of how a constant was
-    measured. The affected notebooks are `00`, `03`-`07`, `09`-`11`, `13`, `15`-`17`, `19`, `25`,
-    `27`, `29` and `35`, all of them done. `tests/test_record.py` never read the frames and is
-    unaffected.
-  - **The on-sky sets used to stay on C: because PixInsight re-reads them** many times per run.
-    Re-running contract 3 or the cadence ladder from `Z:` now pays that in network reads. A run
-    that needs them local copies them to C: for the run and deletes them after; that is a
-    conversation about disk, not a default.
-  - **PixInsight intermediates go to `Z:\pix\_astro\astropix\temp\contract3\`** — calibrated and
-    registered copies, several GB per run, disposable, and a run cleans up after itself. They are
-    the one thing that may be slow on purpose: written once, read by the engine, then deleted.
+    08, which joined them later. Lessons name the `Z:` path directly.
+  - **The finished notebooks still say `data/sessionNN`.** To re-run one, copy its session back
+    into `data/` for the run, and the notebook works unchanged; delete the copy afterwards, since
+    `Z:` holds the original. Editing finished notebooks to chase a path was rejected because it
+    writes a drive letter into the record of how a constant was measured. The affected notebooks
+    are `00`, `03`-`07`, `09`-`11`, `13`, `15`-`17`, `19`, `25`, `27`, `29` and `35`, all of them
+    done. `tests/test_record.py` never read the frames and is unaffected.
+  - **PixInsight re-reads its inputs many times per run, so it runs on local frames.** Its
+    intermediates (calibrated, debayered and registered copies, tens of GB per run) go beside the
+    session on C:, as WBPP's `wbpp/` folder does. They are disposable: delete them once the
+    masters are checked, and never archive them to `Z:`.
+  - **Room on C: is not unlimited.** Check free space before a run that writes tens of GB, and
+    archive finished sessions rather than letting `data/` grow.
   - **The historic archive stays on `Z:` and is never copied to C:.**
 
 ## The rig
 
 ZWO ASI585MC Pro (OSC, RGGB, 3840x2160, 2.9 um, 12-bit ADC — see the units rule above)
 on a SharpStar SQA55 (263-264 mm, f/4.8), ZWO AM5N mount, ASIAIR Plus, ZWO EAF.
-32 mm f/4 guide scope. No filters.
+32 mm f/4 guide scope. **No filter yet:** a 2" Astronomik L-1 UV/IR-cut was ordered on
+2026-11-29, so every frame so far, the historic archive included, is unfiltered. When it goes
+on, write the date here: frames on either side of it need their own flats and their own SPCC
+sensor curves.
 
 **Cooling: -10 C** for every bench run and for the model's first pass, which treats temperature
 as fixed rather than as an axis — a simplification to be revisited when the thermal term is
