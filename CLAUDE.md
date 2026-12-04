@@ -25,8 +25,8 @@ here once, so a new session knows what each is for and does not reach for one to
   choices rejected, and the work that followed from them. It is a log, and the name is older
   than the habit. Open it when you want the reasoning *behind* a rule — never to find out what the
   rule is. Never edit it; a reversal is a new dated entry.
-- **`docs/` holds the course's working files.** `curriculum-tree.md` is the map: the parts,
-  what is agreed, what is open. Read it for where we are, never for a rule. `harvest.md`
+- **`docs/` holds the course's working files.** `curriculum-tree.md` is the map: the parts
+  and the initiatives, what is agreed, what is open. Read it for where we are, never for a rule. `harvest.md`
   and `old-mission.md` are records of the project as it was, and are not edited.
 
 ## The user
@@ -47,11 +47,12 @@ teaches nothing he asked to understand is not a harmless extra.
 
 ## Rules that are not negotiable
 
-**This project measures nothing new for now** — the *Build* rule in `MISSION.md`; cite it,
-do not restate it. The rules below were written for measuring. They are **frozen, not
-repealed**: they say how every number in `results/` was made, so a lesson that reads those
-numbers leans on them, and they apply in full the day a lesson cannot work without a new
-measurement. Until then, nothing here is a to-do. Each rule is revisited — kept, reworded
+**New measurements come only from an initiative's nights** — the *Build* rule and
+*Initiatives* in `MISSION.md`; cite them, do not restate them. The rules below were written for
+measuring. They are **frozen, not repealed**: they say how every number in `results/` was made,
+so a lesson that reads those numbers leans on them. They apply in full to every initiative's
+night, and to a lesson the day it cannot work without a new measurement. Outside those, nothing
+here is a to-do. Each rule is revisited — kept, reworded
 or dropped, by Denis — when the lesson that covers it is done.
 
 **A lesson is a small notebook in `lessons/`.** Before each cell that shows an answer, Denis
@@ -146,8 +147,8 @@ closing notes go in the notebook's last cell. A lesson uses only code that alrea
        costs more than re-taking them and leaves a number nobody can defend.
 - **If something cannot be done properly, say so and state the fallback.** Never substitute a
   mismatched dark, flat or constant silently.
-- **A measurement must name the model coefficient it pins down.** If a sweep does not feed a term
-  in the SNR equation, we do not run it.
+- **A measurement must name what it pins down:** a term in the SNR equation, or an initiative's
+  question that its protocol states. If it names neither, we do not run it.
 
 ## How work is recorded
 

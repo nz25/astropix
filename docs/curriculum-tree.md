@@ -43,6 +43,11 @@ a notebook's purpose is agreed first is deleted from `CLAUDE.md` (decision 11). 
 live in `lessons/` (decision 12). All of 2026-11-12 is committed on `master`, on Denis's
 instruction, and not pushed.
 
+**Initiatives run beside the course from 2026-12-04** (decision 19; `MISSION.md`, *Initiatives*;
+the list is under *Initiatives* below). The first, stars, has its first night, session 09, planned
+for 2026-12-05 (`protocols/09-double-cluster.md`). The course itself still stands at writing the
+lesson 1.3 notebook.
+
 ## Tree
 - [agreed] Root: Denis can follow a photon from the sky to the finished picture on his rig, and
   say at each step why a setting or a processing step makes sense, without notes.
@@ -189,6 +194,22 @@ instruction, and not pushed.
     - leans on part 2 for star size.
     - [parked] the blown-stars question lands here too: the stretch.
 
+## Initiatives
+Beside the course (`MISSION.md`, *Initiatives*): one goal at a time. Each states its questions,
+and each night's protocol names the ones it answers.
+
+- [agreed | from 2026-12-04] **Stars:** nail down star size and colour, on this rig with the L-1.
+  - Q1: how should a star be exposed, given how bright it is and what colour it is?
+  - Q2: how close can these stars come to a reference picture of the Double Cluster
+    (`data/download.png`, from an 80 mm with a mono camera) in size, colour and quality, and
+    why does each gap close or stay open?
+  - nights: session 09, the Double Cluster, planned for 2026-12-05
+    (`protocols/09-double-cluster.md`).
+  - leans on parts 2 (star size), 4 (sub length against star colour) and 5 (the stretch); it
+    may reach the blown-stars question before the course does.
+- [open] **Narrowband:** "at some point". Not scoped.
+- Others: not known yet.
+
 ## Decisions
 | # | Node | Decision | Rejected | Why | By | Capacity |
 |---|------|----------|----------|-----|----|----------|
@@ -210,6 +231,7 @@ instruction, and not pushed.
 | 16 | 1.3 How to measure it | Step 4 shows the fixed pattern by averaging 400 bias frames: averaging cuts the noise 20 times (lesson 1.2), so what stays different across the averaged frame is the pattern. | Staying on one bias frame (the pattern stays an idea, a rule stated but not shown); adding one dark frame (Claude's first pick; brings in exposure time against decision 15). | Stays on bias, reuses lesson 1.2's frames and idea, and still shows something. To be checked headless before the lesson goes to Denis. | Denis, on Claude's proposal | normal |
 | 17 | 1.3 How to measure it | The lesson stops at "subtract two frames, divide by root 2". | Including clipping, binning and the plane fit of `stats.diff_sigma`. | They are refinements; they wait for part 4. | Denis, on Claude's proposal | normal |
 | 18 | 1.3 How to measure it | Revises 16: step 4 splits the 400 bias frames into two averages of 200 and shows them side by side. Denis guesses whether they will look alike; the same dots in both is what "fixed" means. The ratio to leftover noise (1.76 times) sits beside them as the number. | The ratio alone, as 16 planned (true but faint: half the contrast predicted); adding one dark frame (exposure time, against decision 15; unchecked). | The headless check found the pattern at 0.10 counts, not 0.22, but the two halves correlate at 0.51, so it shows in pictures better than in one number. Stays on bias and reuses lesson 1.2's frames. | Denis, on Claude's proposal | normal |
+| 19 | Root | Initiatives run beside the course: one goal at a time, each stating its own questions, listed under *Initiatives*. Education stays in focus: guesses before a night, closing notes after it. Only an initiative may shoot new nights, each to a numbered protocol. It may change how a picture is exposed and processed, and bring gear it needs; the course keeps gain 50 and no new gear. `CLAUDE.md`'s frozen rules apply to its nights, and a measurement may name an initiative's question in place of an SNR term. Stars come first; narrowband may follow. | Running session 09 outside `MISSION.md` as written (the written rule and the practice would disagree); folding the star work into part 2 of the course (Claude's mention on 2026-12-02, not taken up); a mission section for a star project alone, with the Double Cluster in it (Claude's first draft, 2026-12-04; Denis: "double cluster is too small for the mission"). | Denis, 2026-12-04: "i hope the project will support me in my astrophotography development. we might start with stars to nail down sizes and color, move to narrowband at some point and do other crazy things" ... "education will definitely be aspect which should stay in focus" ... "double cluster is just one initiative to divide and conquer". | Denis, on Claude's draft | normal |
 
 ## Open questions
 - `data/` on `C:` was empty on 2026-11-12, though `CLAUDE.md` says sessions 06 and 08 live

@@ -29,14 +29,29 @@ One level at a time, basics first. We go deeper only when I say I am ready.
 **Claude does not run ahead of me.** If I have stopped following, the work stops too.
 A lesson I cannot follow is the bug.
 
+## Initiatives
+
+The project is here to help me grow as an astrophotographer, and the course is one part of
+that. Beside it, from December 2026, run initiatives: one goal at a time, divide and conquer.
+Stars come first, to nail down their size and colour. Narrowband may come later, and other
+things I do not know yet. Each initiative states its own questions. Which initiatives exist,
+and where each stands, is in `docs/curriculum-tree.md`.
+
+Education stays in focus. An initiative may do one thing the course may not: shoot new
+nights, each to a numbered protocol in `protocols/` that names the questions it answers. The
+course's habits still hold: I write my guesses before a night, and I close its analysis with
+three to five lines in my own words, which Claude checks.
+
 ## What we do not do
 
-- **Build.** No new nights and no new library code, unless a lesson cannot work
-  without it. My own frames are the lab, and `results/` is the answer key.
+- **Build.** No new library code, unless a lesson cannot work without it. No new
+  nights, except for an initiative. My own frames are the lab, and `results/` is
+  the answer key.
 - **Improve the answer.** Gain 50, subs of about two minutes, a dither after every
-  frame: that stays. The aim is to know why.
+  frame: that stays for the course. An initiative may change how a picture is exposed
+  and processed. Either way, the aim is to know why.
 - **Mount, guiding, focus, new gear.** The first three appear only as things that blur
-  a star.
+  a star. New gear comes only with an initiative that needs it.
 
 ## Where this came from
 
