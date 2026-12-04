@@ -281,10 +281,11 @@ vendor/       third-party binaries and vendor documents; licence or source besid
 
 ZWO ASI585MC Pro (OSC, RGGB, 3840x2160, 2.9 um, 12-bit ADC — see the units rule above)
 on a SharpStar SQA55 (263-264 mm, f/4.8), ZWO AM5N mount, ASIAIR Plus, ZWO EAF.
-32 mm f/4 guide scope. **No filter yet:** a 2" Astronomik L-1 UV/IR-cut was ordered on
-2026-11-29, so every frame so far, the historic archive included, is unfiltered. When it goes
-on, write the date here: frames on either side of it need their own flats and their own SPCC
-sensor curves.
+32 mm f/4 guide scope. **Filter: a 2" Astronomik L-1 UV/IR-cut, screwed to the scope by
+2026-12-04** (ordered 2026-11-29), so it stays on for a whole night. Every frame before that date,
+the historic archive and the M33 night of 2026-11-14 included, is unfiltered. Frames on either
+side of it need their own flats and their own SPCC sensor curves: `Sony Color Sensor R/G/B`
+before, `Sony IMX 462-662-585-UVIRCut R/G/B` after.
 
 **Cooling: -10 C** for every bench run and for the model's first pass, which treats temperature
 as fixed rather than as an axis — a simplification to be revisited when the thermal term is
