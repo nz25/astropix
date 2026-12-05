@@ -98,7 +98,8 @@ closing notes go in the notebook's last cell. A lesson uses only code that alrea
   possible — a **comparison point, not a usable one**: its own well is only ~200 e⁻.
   **Measurements already taken above 450 stay where they are.** Session 01's rows above the
   ceiling remain in `results/bias_sweep.csv`, because descoping decides what we characterise
-  and is never a licence to delete a measurement. Cite this rule; do not restate it.- **One unit, and this is where it is defined: the ADC count.** The camera digitises to 12 bits
+  and is never a licence to delete a measurement. Cite this rule; do not restate it.
+- **One unit, and this is where it is defined: the ADC count.** The camera digitises to 12 bits
   and stores the value bit-shifted x16 into a 16-bit FITS container, so a stored value is 16x the
   number the ADC actually produced. Measured, not assumed: `mult16_frac` in
   `results/frame_index.csv` is that check, and it is run on the index rather than believed.
@@ -228,24 +229,10 @@ refuses the ones without provenance, and does arithmetic.
 
 ## Layout
 
-```
-astropix/     one frame at a time -- fits (bytes) | spatial (where) | stats (how much)
-tests/        one test_<module>.py per library module
-notebooks/    numbered, narrative, markdown + code
-lessons/      the course's lesson notebooks; Denis's guesses and closing notes live in them
-data/         gitignored; the sessions being worked on now. Finished sessions are archived to
-              Z: -- see Environment
-protocols/    numbered capture protocols, `light-source.md`, and the panel itself
-              (grey-patch.html + patch-server.py); these are *run*, not just read
-pjsr/         headless PixInsight scripts
-results/      committed CSV (sweeps) and JSON (constants with provenance)
-docs/         the course: the curriculum tree, the harvest of the old project, the old mission
-processing/   the PixInsight recipe from session 08 and its star-measuring script; a reference
-              for the last part of the course, followed so far without being understood
-reference/    gitignored; third-party texts. A source of hypotheses to check, never of constants
-vendor/       third-party binaries and vendor documents; licence or source beside each.
-              asi585specs/ holds ZWO's published curves and the tables read off them
-```
+What `ls` cannot tell you: `protocols/` (capture protocols and the grey-patch panel) are *run*,
+not just read. `processing/` holds session 08's PixInsight recipe, followed so far without being
+understood. `reference/` (gitignored, third-party texts) is a source of hypotheses to check,
+never of constants.
 
 ## Environment
 
