@@ -1,4 +1,3 @@
-venv/
 data/
 reference/
 *.fit
@@ -9,3 +8,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .claude/
+.venv/
+*.egg-info/

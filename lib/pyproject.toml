@@ -1,0 +1,16 @@
+# Makes lib/ installable, so `import astropix` works from any folder of the repo:
+# rig/notebooks, learn/, projects/ and the repo root alike. requirements.txt installs it
+# in editable mode (`-e ./lib`), so the code is used where it lies and never copied.
+# Run pip from the repo root: the path in requirements.txt is relative to it.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astropix"
+version = "0.0.0"
+requires-python = ">=3.14"
+
+[tool.setuptools]
+packages = ["astropix"]

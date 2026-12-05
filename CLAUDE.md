@@ -1,33 +1,115 @@
 # CLAUDE.md
 
-How a session boots. Read these first, in this order:
+How a session boots. This file is always read first. Then read what the table names for the
+session's track, and nothing more until the work needs it.
 
-1. `MISSION.md` — what Denis is trying to understand, and how we know it has landed
-2. `docs/curriculum-tree.md` — the parts of the course, where we are, what to open next
-3. this file — how we work, and the rules about the data
-4. `results/` — the answer key: the measured numbers a lesson's guesses are checked against
+| session | read next | for |
+|---|---|---|
+| **learning** | `learn/CLAUDE.md`, `learn/curriculum-tree.md`; a lesson that needs a new measurement adds `rig/CLAUDE.md` | the course: a lesson, a test, the tree |
+| **project** | `projects/CLAUDE.md`, the project's `README.md`; a night or an analysis adds `rig/CLAUDE.md` | one target, from capture to the finished picture |
+| **rig** | `rig/CLAUDE.md`, `rig/README.md` | the gear, the sky and the software; a bench or sky test |
+| **code** | `lib/CLAUDE.md` | the `astropix` library, its tests and its tools |
 
-`Lnn` labels in the code and below name claims inherited from the retired attempts. The queue
-that held them is gone; each label marks where its claim was checked and landed.
+`rig/results/` is the answer key: the measured numbers a lesson's guesses are checked against.
+
+`Lnn` labels in the code and in the CLAUDE.md files name claims inherited from the retired
+attempts. The queue that held them is gone; each label marks where its claim was checked and
+landed.
+
+## Mission
+
+Understand how a photon from my sky becomes my finished picture, on the rig I own.
+Well enough to say, at each step, why a setting or a processing step makes sense.
+Without notes.
+
+The picture is the means. The understanding is the end.
+
+### Three tracks
+
+The project is here to help me grow as an astrophotographer, and the course is one part of
+that. It runs on three tracks, each in its own folder:
+
+- **The rig** (`rig/`): understanding and enhancing my rig, my sky and my software. The camera,
+  the scope and its filter, the mount, guiding and focus, the sky I shoot under, and PixInsight.
+  The camera's measurements live here.
+- **The course** (`learn/`): the statistics and theory behind capturing and processing well. It
+  follows the photon: sky, scope, camera, one exposure, a night of exposures, the picture. Noise
+  basics come first, because everything else leans on them. The parts, and where we are in them,
+  are in `learn/curriculum-tree.md`.
+- **Projects** (`projects/`): one target from capture to the finished picture, one goal at a
+  time, divide and conquer. Each project states its own questions and keeps its protocols, its
+  processing record, what it taught and its final picture. Stars come first, to nail down their
+  size and colour. Narrowband may come later, and other things I do not know yet.
+
+Education stays in focus. A project or a rig test may do one thing the course may not: shoot new
+nights, each to a numbered protocol that names the questions it answers. The course's habits still
+hold: I write my guesses before a night, and I close its analysis with three to five lines in my
+own words, which Claude checks.
+
+### How we know
+
+Not a feeling: a passed test, and this time I am the one who takes it. A part of the
+course is done when all three hold:
+
+- **I predicted before I looked.** Each lesson ends with me guessing a number or an
+  outcome from my own data, then checking it against what was measured.
+- **I passed a short test** at the end of the part, written by Claude, taken without notes.
+- **I wrote the notes.** Claude writes the lesson. I close it with three to five lines in
+  my own words, and Claude checks them.
+
+### The pace
+
+One level at a time, basics first. We go deeper only when I say I am ready.
+**Claude does not run ahead of me.** If I have stopped following, the work stops too.
+A lesson I cannot follow is the bug.
+
+### What we do not do
+
+- **Build.** No new library code, unless a lesson, a project or a rig test cannot work without
+  it. No new nights, except for a project or a rig test. My own frames are the lab, and
+  `rig/results/` is the answer key.
+- **Improve the answer.** Gain 50, subs of about two minutes, a dither after every
+  frame: that stays for the course. A project may change how a picture is exposed
+  and processed. Either way, the aim is to know why.
+
+### Where this came from
+
+Until October 2026 this project was a decision engine: a measured model that picks
+gain and sub length. The model passed its test. I did not. I stopped following partway
+and let Claude drive. That mission is kept whole in `rig/old-mission.md`, and its
+numbers still stand. Where the code or a protocol says "MISSION", it means that file.
+
+Then it was a course, and from December the stars initiative ran beside it. On 2026-12-05 it
+took three tracks, each in its own folder, and the mission moved into this file.
 
 ## Document status
 
-**`MISSION.md` and this file are canonical.** Every live rule is stated in one of them, in
-full. Nothing you are required to follow lives behind a citation: if understanding a rule means
-opening a second document, the rule is in the wrong place. If a rule turns out to be wrong,
-change it *here* — deliberately, in conversation — never work around it, and never leave the
-written rule and the working practice disagreeing.
+**Every CLAUDE.md is canonical**: this one, and one in each of `lib/`, `rig/`, `learn/` and
+`projects/`, holding the rules for the files beside it. Every live rule is stated in one of them,
+in full, and in only one. Nothing you are required to follow lives behind a citation: if
+understanding a rule means opening a second document, the rule is in the wrong place. If a rule
+turns out to be wrong, change it *here* — deliberately, in conversation — never work around it,
+and never leave the written rule and the working practice disagreeing.
 
-The repo holds a few other Markdown files, and none of them is read for rules. They are named
-here once, so a new session knows what each is for and does not reach for one to find a rule:
+The repo holds other Markdown files, and none of them is read for rules. They are named here
+once, so a new session knows what each is for and does not reach for one to find a rule:
 
-- **`DECISIONS.md` is the archive.** Append-only history of what changed and why: choices made,
-  choices rejected, and the work that followed from them. It is a log, and the name is older
-  than the habit. Open it when you want the reasoning *behind* a rule — never to find out what the
-  rule is. Never edit it; a reversal is a new dated entry.
-- **`docs/` holds the course's working files.** `curriculum-tree.md` is the map: the parts
-  and the initiatives, what is agreed, what is open. Read it for where we are, never for a rule. `harvest.md`
-  and `old-mission.md` are records of the project as it was, and are not edited.
+- **State documents say where things stand.** `learn/curriculum-tree.md` is the course's map:
+  the parts, what is agreed, what is open. `rig/README.md` is the rig, the sky and the software
+  as they are, and the questions open about them. Each project's `README.md` opens with its
+  status. Read them for where we are, never for a rule.
+- **Protocols and processing records are run, not read for rules**: `rig/protocols/`, a
+  project's night protocols, and its `processing.md`.
+- **The archive is the project as it was, and is not edited.** `rig/DECISIONS.md` is the history
+  of what changed and why, closed on 2026-12-05: choices made, choices rejected, and the work that
+  followed from them. Open it when you want the reasoning *behind* a rule — never to find out
+  what the rule is. `rig/old-mission.md` is the decision engine's mission. `learn/decisions.md`
+  holds the course's decisions and lineage; it grows as the course agrees things, and like the
+  archive it is read for reasons, never for rules.
+- **Older text cites "CLAUDE.md"** — the code, and the protocols in `rig/protocols/` — from when
+  there was only one. The rule it means now lives in the CLAUDE.md beside the files it governs:
+  the units, CFA statistics and the record in this one, the measuring rules in `rig/CLAUDE.md`,
+  the library's shape in `lib/CLAUDE.md`.
 
 ## The user
 
@@ -47,66 +129,19 @@ teaches nothing he asked to understand is not a harmless extra.
 
 ## Rules that are not negotiable
 
-**New measurements come only from an initiative's nights** — the *Build* rule and
-*Initiatives* in `MISSION.md`; cite them, do not restate them. The rules below were written for
-measuring. They are **frozen, not repealed**: they say how every number in `results/` was made,
-so a lesson that reads those numbers leans on them. They apply in full to every initiative's
-night, and to a lesson the day it cannot work without a new measurement. Outside those, nothing
-here is a to-do. Each rule is revisited — kept, reworded
-or dropped, by Denis — when the lesson that covers it is done.
-
-**A lesson is a small notebook in `lessons/`.** Before each cell that shows an answer, Denis
-writes his guess into the notebook; the cell then shows the answer from his own frames. His
-closing notes go in the notebook's last cell. A lesson uses only code that already exists.
+They hold on every track. The frozen measuring rules are in `rig/CLAUDE.md`, and the lesson
+rule in `learn/CLAUDE.md`.
 
 - **Noise statistics happen on the CFA mosaic, split into RGGB sub-planes. Never debayer first.**
   Interpolated pixels have correlated noise and silently invalidate every variance estimate.
-- **"RAW" is not raw until the white balance is neutralised, and the proof is in the pixels.**
-  The camera ships `WB_R = 55`, `WB_B = 75` — ratios against 50, applied to RAW16 *before the data
-  reaches us*, multiplying red by 1.10 and blue by 1.50 in integer arithmetic. One sensor then
-  looks like it has three gains, and the rounding perturbs the very noise being measured: read
-  noise came out ~17% high at every gain in a retired attempt until this was found.
-  `asi.neutralise_white_balance` runs unconditionally on open, and reading the control back only
-  proves the *control* took. The evidence is `stats.value_step`: the modal step between adjacent
-  distinct values must be **16 on all four planes**. Greens 16 with red at 17/18 and blue at 24 is
-  the fingerprint of white balance still being applied — greens are untouched because WB is
-  defined relative to green, which is what makes the pattern readable at all. **Nothing captured
-  before that check passes is usable**, so it is gate 1 of every bench protocol (L01).
-- **Every measured constant carries provenance** — `value, unit, uncertainty, source_frames,
-  measured_on, notebook`. The model refuses to run on constants that lack it.
-- **Spec sheets are hypotheses, not facts.** A vendor number is something to reproduce, never
-  something to import. Where one is used as a prediction it is named as such.
-  **ZWO's published curves for this camera are in `vendor/asi585specs/`** — three charts, the
-  tables read off them by eye, and a README saying what each one does and does not let us check.
-  That folder is the only place a vendor number may be quoted from, and quoting one means
-  carrying its uncertainty: read off a plot, ±5% at best. **Read it before designing a sweep.**
-  Its charts are not independent of each other — full well and dynamic range are *derived* from
-  the gain and read-noise curves, so reproducing them tests nothing new — and its gain axis stops
-  at 450, which is where this project's gain domain stops too.
-- **The gain domain is 0–450. Nothing above it is characterised, modelled or recommended.**
-  The camera's control runs to 600 and `asi.py` will still set it — that is a hardware fact
-  and the library does not lie about it — but no sweep places a point there and no published
-  constant is a function of it. The reason is the pedestal: at gain 600 it is **1025 of 4095
-  counts**, so a quarter of the scale is gone before a photon arrives, leaving ~29 e⁻ of well
-  and L25's **4.92 stops** of dynamic range against 12.5 at gain 0. A setting whose well
-  cannot hold the sky background is not a setting anyone chooses. The other half of the
-  reason is that it does not behave: session 01 needed an exception for the top of the
-  range in every analysis it appeared in, and one of them — telegraph pixels reading zero
-  where clipping is arithmetically impossible — would have dragged `offset_min_safe` from
-  10 to 45 had it been left in. 450 is kept because it is
-  the vendor chart's last point and therefore the last gain where a row-for-row comparison is
-  possible — a **comparison point, not a usable one**: its own well is only ~200 e⁻.
-  **Measurements already taken above 450 stay where they are.** Session 01's rows above the
-  ceiling remain in `results/bias_sweep.csv`, because descoping decides what we characterise
-  and is never a licence to delete a measurement. Cite this rule; do not restate it.
 - **One unit, and this is where it is defined: the ADC count.** The camera digitises to 12 bits
   and stores the value bit-shifted x16 into a 16-bit FITS container, so a stored value is 16x the
   number the ADC actually produced. Measured, not assumed: `mult16_frac` in
-  `results/frame_index.csv` is that check, and it is run on the index rather than believed.
+  `rig/results/frame_index.csv` is that check, and it is run on the index rather than believed.
   **Everything this project measures, publishes or models is in ADC counts = stored / 16.** Full
   scale is **4095**, and header `EGAIN` — quoted per ADC count — applies directly, with no
   factor to remember. That is the whole point of the convention. Pedestals are not quoted
-  here: they are published with provenance in `results/bias_constants.json`.
+  here: they are published with provenance in `rig/results/bias_constants.json`.
   Cite this rule; do not restate it.
   - `stats.to_adc` is the only conversion, and it raises rather than truncate.
   - `fits.read` returns stored values untouched: the check that licenses the conversion cannot be
@@ -116,64 +151,33 @@ closing notes go in the notebook's last cell. A lesson uses only code that alrea
     white-balance step-of-16 diagnostic in gate 1 of every bench protocol, which goes vacuous in ADC
     counts; and the PixInsight boundary, where PI normalises by 65535, so a PI value converts as
     `v * 65535 >> 4` and **never** as `v * 4095` (L20 — 65535/16 is 4095.9375).
-- **Two data sources, and only one of them owes us anything.**
-  1. **`data/` — frames captured for this project.** Bench runs and deliberate on-sky tests, shot
-     to a protocol in `protocols/` at -10 C. Gitignored. **Headers are trusted in full, type
-     label included**, because the protocol is what set them. Every published constant comes from
-     here. A session lives in `data/` on C: while it is being worked on, and is archived to
-     `Z:\pix\_astro\astropix\data\` once it is finished. The working-drive rule under
-     *Environment* gives the paths and the reason.
-  2. **`Z:\pix\_astro\raw\_by_type\{light,dark,flat,bias}` — the historic archive.** Frames
-     from a year of ordinary imaging, shot before this project or any of its conventions existed.
-     It is a **test corpus** — real pixels to exercise code against, and the route into the
-     NGC 7000 exposure ladder — and **no published constant comes from it**. Mixed gains,
-     exposures and setpoints (it holds -20 C material; the -10 C convention came later). Indexed
-     in `results/frame_index.csv`.
-     - **Trust neither folder nor `IMAGETYP` for frame type — determine it from the pixels.** Dark
-       folders mix gain and temperature inside one exposure folder, *and* some flats and darks
-       were captured under a Light subframe type. Capture settings (gain, offset, exposure,
-       set-temp, achieved temp) are trusted; the type label is not. **How a type is decided is
-       physics, so it lives with the code**: `stats.classify`'s docstring states the rule, why
-       `light` is the deliberate fallback, and why the pedestal is passed in rather than
-       hard-coded. Change it there, not here.
-     - **`measured_type` is trustworthy on this corpus and is still not a warrant.** It agrees
-       with every readable frame in the index whose type has been established by hand or by
-       label. But it is a statement about *how much light arrived*, not about whether a frame
-       is usable: a good number of its lights were shot through trees and cloud, and it is
-       right about them and useless as a quality filter. Check `sat_frac`, `block_spread` and
-       the plane medians before a selection becomes a dataset.
-     - **Frozen while an analysis is producing numbers for `results/`** — refresh the index
-       between runs, never during. New frames land in `raw\_inbox\`, not in the archive.
-     - **If a frame or a verdict looks unreliable, reshoot.** Reasoning around suspect frames
-       costs more than re-taking them and leaves a number nobody can defend.
 - **If something cannot be done properly, say so and state the fallback.** Never substitute a
   mismatched dark, flat or constant silently.
-- **A measurement must name what it pins down:** a term in the SNR equation, or an initiative's
-  question that its protocol states. If it names neither, we do not run it.
 
 ## How work is recorded
 
 These are rules, not conventions. **The record is the only thing that survives a restart**, and
 work that outruns its record is work that has to be done again.
 
-- **Reusable code lives in the `astropix/` package.** If a function will be called twice, it
-  belongs in a module with a test. One-off analysis belongs in a notebook and stays there.
+- **Reusable code lives in the `astropix` package, in `lib/astropix/`.** If a function will be
+  called twice, it belongs in a module with a test. One-off analysis belongs in a notebook and
+  stays there.
 - **The library does one frame; the notebook does the loop.** `astropix` reads a frame, measures
   it, and describes it. Walking directories, deciding what to re-read, checkpointing, progress
   and assembling a table are *orchestration*, and they belong in the notebook that does them,
   where they can be read and changed without touching the library. What must never move into a
   notebook is physics: a measurement, a threshold, a correction. If a notebook cell starts
   deciding what a number *means*, the meaning is in the wrong place.
-- **Nothing appears in `results/` except through a notebook.** Every file there is written by a
-  cell in a numbered notebook, so the route from frames to a published number is readable end to
-  end. Asserted by `tests/test_record.py`, which reads the notebook JSON and needs neither Z: nor
-  an execution.
+- **Nothing appears in `rig/results/` except through a notebook.** Every file there is written by
+  a cell in a numbered notebook, so the route from frames to a published number is readable end
+  to end. Asserted by `lib/tests/test_record.py`, which reads the notebook JSON and needs neither
+  Z: nor an execution.
 - **Notebooks are committed with their outputs stripped.** Run them freely — a working copy full
   of outputs is what a notebook is *for* — but what git stores is source only: no `outputs`, no
-  `execution_count`. A pasted table is not a record; the numbers belong in `results/`, where they
-  carry provenance and a diff means something. There is no `nbstripout` filter configured, so
-  this is a manual step before staging, and `tests/test_record.py` checks what `HEAD` actually
-  holds rather than trusting anyone to remember.
+  `execution_count`. A pasted table is not a record; the numbers belong in `rig/results/`, where
+  they carry provenance and a diff means something. There is no `nbstripout` filter configured,
+  so this is a manual step before staging, and `lib/tests/test_record.py` checks what `HEAD`
+  actually holds rather than trusting anyone to remember.
 - **Nothing is committed without Denis's review and explicit confirmation.** Finish the change,
   run the suite, say what changed and what it cost — then stop, and leave it in the working tree.
   A commit is a claim that the work was checked, and the only person who can make that claim is
@@ -186,61 +190,15 @@ The bar is *a cell writes it*, not *it byte-reproduces*: re-running an acquisiti
 yields a **new** snapshot, and demanding byte equality would forbid the artifacts that cost hours
 to make.
 
-- **A measuring notebook is followed by an explaining one.** The pair is the unit of work: the
-  numbered notebook that talks to the camera and writes `results/` is written for someone
-  *checking* it, and a second numbered notebook reads those published files back and explains
-  what was done, why, and what it changed, for someone *deciding what to do next*. The explainer
-  measures nothing and writes nothing; if it ever disagrees with `results/`, `results/` is right
-  and the explainer is the bug. Splitting them is what lets the first stay dense and the second
-  stay slow, instead of one notebook doing both badly. The statistics they lean on are explained
-  once, in `00`, and cited from there rather than re-derived per session.
-
-## Library shape
-
-Six modules — `fits.py`, `spatial.py`, `stats.py`, `model.py`, `asi.py`, `pixinsight.py`.
-A seventh is a conversation, not a commit. Notebooks are the workspace and the narrative; the
-library is only the distilled residue; `results/` is the record of truth.
-
-**There was a line budget here and it is gone.** It was 1000, then 2000, and both figures were
-set before the modules they were meant to bind existed — a tripwire that fired hardest on code
-nobody had seen yet. What it was trying to buy was *the cost of holding the physics in your
-head*, and the rule that actually buys that is the one next door: a measurement, a threshold or
-a correction never moves into a notebook, so the reasoning sits beside the code. That rule is
-worth more than any line count, and counting lines while most of them are docstring was
-measuring the wrong thing.
-
-**What replaces it is taste, stated so it can be checked.** Library code is **concise and
-idiomatic Python** — the shortest version a fluent reader would write, not the shortest
-possible. Long docstrings are welcome and long functions are not; a module that grows because
-it is explaining itself is healthy, and one that grows because it has started orchestrating is
-the thing the budget was ever for.
-
-**Two invariants keep the first three apart.** *Only `spatial.py` and `stats.py` touch pixel
-arrays* — `fits.py` moves bytes and never interprets a value. And *nothing in the package
-loops over frames*: every function here takes one frame, or one array, and returns. `spatial.py`
-asks *where* things are: the Bayer lattice today, vignetting and source detection when something
-needs them. `stats.py` asks *how much* they vary, and carries the frame verdict those
-numbers support. The dependency chain is one-way: `fits.py` → `stats.py` → `spatial.py`.
-`model.py` sits at the end of it and touches no pixels at all: it reads published constants,
-refuses the ones without provenance, and does arithmetic.
-
-`tests/` carries no physics and nothing imports it. It mirrors the package: one
-`test_<module>.py` per library module.
-
-## Layout
-
-What `ls` cannot tell you: `protocols/` (capture protocols and the grey-patch panel) are *run*,
-not just read. `processing/` holds session 08's PixInsight recipe, followed so far without being
-understood. `reference/` (gitignored, third-party texts) is a source of hypotheses to check,
-never of constants.
-
 ## Environment
 
-- Python 3.14 venv. The packages and their versions are `requirements.txt`; it is the only
-  place they are written down, because a version repeated here is a version that goes stale
-  silently.
+- Python 3.14, in `.venv` at the repo root. The packages and their versions are
+  `requirements.txt`; it is the only place they are written down, because a version repeated here
+  is a version that goes stale silently. Its last line installs `lib/` in editable mode, so
+  `import astropix` works from every folder: run pip from the repo root, and pick `.venv` as the
+  notebook kernel.
 - PixInsight: `C:\Program Files\PixInsight\bin\PixInsight.exe`, driven headless via PJSR.
-- ZWO SDK: vendored at `vendor/zwo-asi-sdk/ASICamera2.dll` (MIT), loaded with
+- ZWO SDK: vendored at `lib/vendor/zwo-asi-sdk/ASICamera2.dll` (MIT), loaded with
   `zwoasi.init(...)` from `asi.py`.
 - **C: is the working drive, and since the new laptop (2026-11-28) it has room — about 700 GB
   free.** So work happens locally: a session being captured, analysed or processed lives in
@@ -251,16 +209,6 @@ never of constants.
   - **Archived sessions are at `Z:\pix\_astro\astropix\data\`** — bench sessions 01-05 and 07,
     moved there on 2026-09-19 once their constants were published, and the on-sky sessions 06 and
     08, which joined them later. Lessons name the `Z:` path directly.
-  - **The finished notebooks still say `data/sessionNN`.** To re-run one, copy its session back
-    into `data/` for the run, and the notebook works unchanged; delete the copy afterwards, since
-    `Z:` holds the original. Editing finished notebooks to chase a path was rejected because it
-    writes a drive letter into the record of how a constant was measured. The affected notebooks
-    are `00`, `03`-`07`, `09`-`11`, `13`, `15`-`17`, `19`, `25`, `27`, `29` and `35`, all of them
-    done. `tests/test_record.py` never read the frames and is unaffected.
-  - **PixInsight re-reads its inputs many times per run, so it runs on local frames.** Its
-    intermediates (calibrated, debayered and registered copies, tens of GB per run) go beside the
-    session on C:, as WBPP's `wbpp/` folder does. They are disposable: delete them once the
-    masters are checked, and never archive them to `Z:`.
   - **Room on C: is not unlimited.** Check free space before a run that writes tens of GB, and
     archive finished sessions rather than letting `data/` grow.
   - **The historic archive stays on `Z:` and is never copied to C:.**
@@ -274,6 +222,9 @@ on a SharpStar SQA55 (263-264 mm, f/4.8), ZWO AM5N mount, ASIAIR Plus, ZWO EAF.
 the historic archive and the M33 night of 2026-11-14 included, is unfiltered. Frames on either
 side of it need their own flats and their own SPCC sensor curves: `Sony Color Sensor R/G/B`
 before, `Sony IMX 462-662-585-UVIRCut R/G/B` after.
+
+**A change to the rig is dated here, with what it makes obsolete**, as the filter is above.
+`rig/README.md` keeps the list of changes.
 
 **Cooling: -10 C** for every bench run and for the model's first pass, which treats temperature
 as fixed rather than as an axis — a simplification to be revisited when the thermal term is
